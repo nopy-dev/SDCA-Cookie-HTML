@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>St. Dominic Nursing - Care & Reminder Cookie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #faf7f0;
+      --cream-dark: #f2ece0;
+      --teal: #1b6b68;
+      --teal-mid: #2d8a86;
+      --teal-soft: #e3f1f0;
+      --sage: #4e7a63;
+      --sage-soft: #e7f0eb;
+      --ink: #1c2b2a;
+      --muted: #526563;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .shell {
+      width: 100%;
+      max-width: 448px;
+      padding: 20px;
+      border: 1px solid rgb(27 107 104 / 15%);
+      border-radius: 24px;
+      background: rgb(255 255 255 / 96%);
+      box-shadow: 0 14px 38px -14px rgb(27 107 104 / 18%);
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 8px 0 2px;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 24px;
+      line-height: 1.12;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .setup {
+      margin-bottom: 16px;
+      padding: 14px;
+      border: 1px solid rgb(27 107 104 / 18%);
+      border-radius: 16px;
+      background: var(--cream);
+    }
+
+    .setup-title {
+      margin: 0 0 10px;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 16px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .setup-category {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .setup-cat-btn {
+      min-height: 42px;
+      border: 1px solid rgb(27 107 104 / 14%);
+      border-radius: 10px;
+      background: white;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .setup-cat-btn.active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .setup-submit {
+      width: 100%;
+      min-height: 44px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--teal);
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hidden { display: none !important; }
+
+    .edit-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgb(27 107 104 / 20%);
+      border-radius: 12px;
+      padding: 9px 11px;
+      background: var(--cream);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+      padding: 6px;
+      border: 1px solid rgb(27 107 104 / 10%);
+      border-radius: 16px;
+      background: var(--cream);
+    }
+
+    .cat-btn {
+      min-height: 38px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .cat-btn.active {
+      background: var(--teal);
+      color: white;
+      box-shadow: 0 2px 7px rgb(27 107 104 / 12%);
+    }
+
+    .stage {
+      position: relative;
+      overflow: hidden;
+      padding: 20px 16px 16px;
+      border: 1px solid rgb(146 96 36 / 10%);
+      border-radius: 16px;
+      background: linear-gradient(180deg, var(--cream), #f6efdf);
+      text-align: center;
+    }
+
+    .cookie-trigger {
+      display: block;
+      margin: 0 auto;
+      border: 0;
+      border-radius: 16px;
+      background: transparent;
+    }
+
+    .cookie-trigger:focus-visible { outline: 3px solid rgb(27 107 104 / 30%); }
+
+    .cookie {
+      width: 160px;
+      height: 112px;
+      margin: 0 auto;
+      filter: drop-shadow(0 8px 10px rgb(146 96 36 / 18%));
+      animation: float 3.6s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .cookie.crack { animation: shake 450ms both; }
+    .cookie-left { transform-origin: 110px 106px; }
+    .cookie-right { transform-origin: 110px 106px; }
+    .cracked .cookie-left { animation: split-left 380ms ease forwards; }
+    .cracked .cookie-right { animation: split-right 380ms ease forwards; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+    @keyframes shake {
+      20% { transform: rotate(-5deg) scale(1.03); }
+      40% { transform: rotate(5deg) scale(1.05); }
+      60% { transform: rotate(-3deg) scale(1.02); }
+      100% { transform: rotate(0) scale(1); }
+    }
+    @keyframes split-left {
+      to { transform: translateX(-8px) rotate(-9deg); }
+    }
+    @keyframes split-right {
+      to { transform: translateX(8px) rotate(9deg); }
+    }
+
+    .tap-hint {
+      margin: 4px 0 0;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .fortune {
+      margin-top: 12px;
+      padding: 15px 16px;
+      border: 1px solid rgb(27 107 104 / 20%);
+      border-radius: 16px;
+      background: white;
+      text-align: left;
+      box-shadow: 0 3px 12px rgb(27 107 104 / 7%);
+      animation: reveal 420ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(14px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .fortune-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .audience {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .message {
+      margin: 0;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .subnote {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--cream-dark);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .another {
+      flex: 1;
+      min-height: 48px;
+      border: 0;
+      border-radius: 16px;
+      background: var(--teal);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .another:hover { background: var(--teal-mid); }
+
+    .copy-btn {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgb(27 107 104 / 20%);
+      border-radius: 16px;
+      background: var(--cream);
+      color: var(--teal);
+      font-size: 20px;
+    }
+
+    .status {
+      min-height: 16px;
+      margin: 8px 0 0;
+      color: var(--sage);
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .modal {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgb(28 43 42 / 42%);
+      backdrop-filter: blur(2px);
+    }
+
+    .modal.open { display: flex; }
+
+    .editor {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow: hidden;
+      border: 1px solid rgb(27 107 104 / 20%);
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 20px 60px rgb(28 43 42 / 25%);
+    }
+
+    .editor-header {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--cream-dark);
+      background: rgb(250 247 240 / 70%);
+    }
+
+    .editor-header h2 {
+      margin: 0 0 3px;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 18px;
+    }
+
+    .editor-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .close-btn {
+      align-self: flex-start;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    .form {
+      display: grid;
+      gap: 10px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid rgb(27 107 104 / 20%);
+      border-radius: 10px;
+      padding: 9px 10px;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    textarea { resize: vertical; min-height: 64px; }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .text-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: underline;
+    }
+
+    .add-btn {
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 14px;
+      background: var(--teal);
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .quote-list {
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 14px 20px 20px;
+      background: rgb(250 247 240 / 40%);
+    }
+
+    .list-heading {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .quote-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      padding: 12px;
+      border: 1px solid rgb(27 107 104 / 15%);
+      border-radius: 12px;
+      background: white;
+    }
+
+    .quote-row p {
+      margin: 5px 0 0;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .remove-btn {
+      flex-shrink: 0;
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .remove-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+    @media (max-width: 480px) {
+      body { align-items: flex-start; padding: 8px; }
+      .shell { padding: 14px; border-radius: 20px; }
+      h1 { font-size: 20px; }
+      .edit-btn span { display: none; }
+      .categories { gap: 3px; }
+      .cat-btn { font-size: 10px; }
+      .field-row { grid-template-columns: 1fr; }
+      .modal { align-items: flex-end; padding: 0; }
+      .editor { border-radius: 20px 20px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell" aria-label="St. Dominic Nursing care reminder fortune cookie">
+    <header class="header">
+      <div>
+        <span class="eyebrow">St. Dominic Nursing Hub</span>
+        <h1>Care &amp; Reminder Cookie</h1>
+        <p class="subtitle">For enrolled students &amp; future enrollees</p>
+      </div>
+      <button id="open-editor" class="edit-btn" type="button" title="Customize reminders">
+        <span aria-hidden="true">+</span><span>Edit Quotes</span>
+      </button>
+    </header>
+
+    <form class="setup" id="profile-form">
+      <p class="setup-title">Choose your weekly cookie</p>
+      <div class="setup-grid">
+        <div>
+          <label for="nickname">Nickname</label>
+          <input id="nickname" maxlength="30" required placeholder="Your nickname">
+        </div>
+        <div>
+          <label for="year-level">Year level</label>
+          <select id="year-level" required>
+            <option value="" disabled selected>Select year</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+          </select>
+        </div>
+      </div>
+      <label>Cookie category</label>
+      <div class="setup-category" role="radiogroup" aria-label="Cookie category">
+        <button class="setup-cat-btn" type="button" role="radio" aria-checked="false" data-category="self-care">Self-Care</button>
+        <button class="setup-cat-btn" type="button" role="radio" aria-checked="false" data-category="study">Study &amp; RLE</button>
+        <button class="setup-cat-btn" type="button" role="radio" aria-checked="false" data-category="patient-care">Patients</button>
+      </div>
+      <input id="setup-category" type="hidden" required>
+      <button class="setup-submit" type="submit">Continue to Cookie</button>
+    </form>
+
+    <div class="categories hidden" id="categories" role="tablist" aria-label="Reminder category">
+      <button class="cat-btn" type="button" data-category="all">All</button>
+      <button class="cat-btn" type="button" data-category="self-care">Self-Care</button>
+      <button class="cat-btn" type="button" data-category="study">Study &amp; RLE</button>
+      <button class="cat-btn" type="button" data-category="patient-care">Patients</button>
+    </div>
+
+    <section class="stage hidden" id="stage">
+      <button class="cookie-trigger" id="cookie-trigger" type="button" aria-label="Crack open fortune cookie">
+        <svg class="cookie" id="cookie" viewBox="0 0 220 140" aria-hidden="true">
+          <defs>
+            <linearGradient id="leftGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F7C97E"/>
+              <stop offset=".55" stop-color="#E3A349"/>
+              <stop offset="1" stop-color="#C8822B"/>
+            </linearGradient>
+            <linearGradient id="rightGold" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F8CF88"/>
+              <stop offset=".6" stop-color="#E2A045"/>
+              <stop offset="1" stop-color="#C47E28"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="110" cy="126" rx="74" ry="9" fill="#9E7B56" opacity=".22"/>
+          <g class="cookie-left">
+            <path d="M110 24 C84 26 36 46 26 84 C20 106 46 120 82 116 C96 114 105 110 110 106Z" fill="url(#leftGold)" stroke="#A66319" stroke-width="2"/>
+            <path d="M110 24 C92 48 86 78 110 106" fill="none" stroke="#A86419" stroke-width="2.5" opacity=".65"/>
+            <path d="M52 76 C58 58 76 44 94 38" fill="none" stroke="#FFF3D6" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+          </g>
+          <g class="cookie-right">
+            <path d="M110 24 C136 26 184 46 194 84 C200 106 174 120 138 116 C124 114 115 110 110 106Z" fill="url(#rightGold)" stroke="#A66319" stroke-width="2"/>
+            <path d="M110 24 C128 48 134 78 110 106" fill="none" stroke="#A86419" stroke-width="2.5" opacity=".65"/>
+            <path d="M168 76 C162 58 144 44 126 38" fill="none" stroke="#FFF3D6" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+          </g>
+          <line x1="110" y1="24" x2="110" y2="106" stroke="#8C5112" stroke-width="2" stroke-dasharray="4 3" opacity=".55"/>
+        </svg>
+        <p class="tap-hint" id="tap-hint">Tap the cookie to crack it open</p>
+      </button>
+
+      <div class="fortune" id="fortune" aria-live="polite">
+        <div class="fortune-meta">
+          <span class="badge" id="badge">Self-Care Reminder</span>
+          <span class="audience" id="audience">Students &amp; Enrollees</span>
+        </div>
+        <p class="message" id="message">Unclench your jaw, drop your shoulders two inches, and take one slow breath before your next task.</p>
+        <p class="subnote" id="subnote">Tension builds quietly during busy shifts and study sessions.</p>
+      </div>
+    </section>
+
+    <div class="actions hidden" id="actions">
+      <button class="another" id="another" type="button">Crack Another Cookie</button>
+      <button class="copy-btn" id="copy" type="button" title="Copy reminder" aria-label="Copy reminder">⧉</button>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <div class="editor">
+      <div class="editor-header">
+        <div>
+          <h2 id="editor-title">Customize Care Reminders</h2>
+          <p>Your custom reminders are saved in this browser.</p>
+        </div>
+        <button class="close-btn" id="close-editor" type="button" aria-label="Close editor">&times;</button>
+      </div>
+
+      <form class="form" id="quote-form">
+        <div class="field-row">
+          <div>
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="self-care">Self-Care Reminder</option>
+              <option value="study">Study &amp; RLE Encouragement</option>
+              <option value="patient-care">Patient-Care Reflection</option>
+            </select>
+          </div>
+          <div>
+            <label for="audience-input">Audience Tag</label>
+            <input id="audience-input" value="Students &amp; Enrollees" placeholder="e.g. RLE Duty">
+          </div>
+        </div>
+        <div>
+          <label for="message-input">Fortune Cookie Message</label>
+          <textarea id="message-input" required placeholder="Write a warm, supportive reminder..."></textarea>
+        </div>
+        <div>
+          <label for="subnote-input">Supporting Note (Optional)</label>
+          <input id="subnote-input" placeholder="e.g. Even two minutes of rest counts.">
+        </div>
+        <div class="form-actions">
+          <button class="text-btn" id="reset" type="button">Restore default quotes</button>
+          <button class="add-btn" type="submit">Add to Cookies</button>
+        </div>
+      </form>
+
+      <div class="quote-list">
+        <p class="list-heading">Active Messages (<span id="quote-count">0</span>)</p>
+        <div id="quote-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "st_dominic_fortune_cookies_v1";
+    const WEEKLY_STORAGE_KEY = "st_dominic_weekly_cookie_v1";
+    const PROFILE_STORAGE_KEY = "st_dominic_cookie_profile_v1";
+    const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+    const DEFAULT_QUOTES = [
+      { id:"sc-1", category:"self-care", audience:"Students & Enrollees", message:"Unclench your jaw, drop your shoulders two inches, and take one slow breath before your next task.", subnote:"Tension builds quietly during busy shifts and study sessions." },
+      { id:"sc-2", category:"self-care", audience:"RLE & Clinical Days", message:"Drink a full glass of water and check in with your hunger before chasing another task.", subnote:"Sustained care starts with fueling your own body." },
+      { id:"sc-3", category:"self-care", audience:"Enrolled Students", message:"Resting when you are tired is not falling behind—it is protecting your energy for tomorrow.", subnote:"Sustainable habits beat exhausting all-nighters." },
+      { id:"sc-4", category:"self-care", audience:"Future Enrollees", message:"You do not have to be fearless before Day One—only willing to learn steady, healthy habits.", subnote:"Gentle routines now make nursing school transitions smoother." },
+      { id:"st-1", category:"study", audience:"Exams & Return Demos", message:"Try a 25-minute focused study block, then step away for 5 minutes without guilt.", subnote:"Short, repeatable focus keeps your recall clearer." },
+      { id:"st-2", category:"study", audience:"Enrolled Students", message:"Explain one concept or nursing step out loud in your own words—clarity grows through practice.", subnote:"Active recall works better than re-reading tired pages." },
+      { id:"st-3", category:"study", audience:"St. Dominic Nursing", message:"Asking a question early is a mark of readiness, not weakness.", subnote:"Reach out to clinical instructors, peers, or campus support when stuck." },
+      { id:"st-4", category:"study", audience:"Future Enrollees", message:"Every confident nurse once felt nervous holding a stethoscope or reading their first care plan.", subnote:"Growth happens step by step at St. Dominic." },
+      { id:"pc-1", category:"patient-care", audience:"Clinical & Bedside", message:"A calm, grounded nurse helps anxious patients feel safe before a single word is spoken.", subnote:"Your steadiness sets the tone at the bedside." },
+      { id:"pc-2", category:"patient-care", audience:"Patient Safety", message:"Pause for three seconds to verify details and center yourself—careful attention saves lives.", subnote:"Unhurried checks protect both your patients and your peace of mind." },
+      { id:"pc-3", category:"patient-care", audience:"Compassionate Care", message:"Compassion is deeper when you hold healthy boundaries so you do not burn out caring for others.", subnote:"Caring for yourself helps you keep caring with warmth." },
+      { id:"pc-4", category:"patient-care", audience:"Students & Enrollees", message:"Behind every chart and care plan is a person who needs dignity, patience, and kindness.", subnote:"Bring that same kindness back to yourself today." }
+    ];
+
+    const META = {
+      "self-care": { label:"Self-Care Reminder", color:"var(--teal)", bg:"var(--teal-soft)" },
+      "study": { label:"Study & RLE Encouragement", color:"var(--sage)", bg:"var(--sage-soft)" },
+      "patient-care": { label:"Patient-Care Reflection", color:"#92400e", bg:"#fef3c7" }
+    };
+
+    let quotes = [];
+    let activeCategory = "all";
+    let currentQuoteId = null;
+    let weeklyClaim = null;
+    let profile = null;
+
+    const stage = document.getElementById("stage");
+    const cookie = document.getElementById("cookie");
+    const tapHint = document.getElementById("tap-hint");
+    const fortune = document.getElementById("fortune");
+    const badge = document.getElementById("badge");
+    const audience = document.getElementById("audience");
+    const message = document.getElementById("message");
+    const subnote = document.getElementById("subnote");
+    const status = document.getElementById("status");
+    const anotherButton = document.getElementById("another");
+    const profileForm = document.getElementById("profile-form");
+    const categories = document.getElementById("categories");
+    const actions = document.getElementById("actions");
+
+    function loadQuotes() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch (_) {}
+      return DEFAULT_QUOTES.map(q => ({...q}));
+    }
+
+    function saveQuotes() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(quotes)); }
+      catch (_) { showStatus("Changes active for this session."); }
+    }
+
+    function showStatus(text) {
+      status.textContent = text;
+      clearTimeout(showStatus.timer);
+      showStatus.timer = setTimeout(() => status.textContent = "", 2400);
+    }
+
+    function loadProfile() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY));
+        if (saved && saved.nickname && saved.yearLevel && saved.category) return saved;
+      } catch (_) {}
+      return null;
+    }
+
+    function saveProfile() {
+      try {
+        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+      } catch (_) {
+        showStatus("Profile active for this session.");
+      }
+    }
+
+    function activateProfile() {
+      profileForm.classList.add("hidden");
+      categories.classList.remove("hidden");
+      stage.classList.remove("hidden");
+      actions.classList.remove("hidden");
+      activeCategory = profile.category;
+      document.querySelectorAll(".cat-btn").forEach(button => {
+        button.classList.toggle("active", button.dataset.category === activeCategory);
+      });
+    }
+
+    function getWeeklyClaim() {
+      try {
+        const claim = JSON.parse(localStorage.getItem(WEEKLY_STORAGE_KEY));
+        if (claim && typeof claim.claimedAt === "number" && typeof claim.quoteId === "string") {
+          return claim;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function saveWeeklyClaim(q) {
+      const claim = { quoteId: q.id, claimedAt: Date.now() };
+      try {
+        localStorage.setItem(WEEKLY_STORAGE_KEY, JSON.stringify(claim));
+      } catch (_) {}
+      weeklyClaim = claim;
+    }
+
+    function getRemainingTime() {
+      if (!weeklyClaim) return 0;
+      return Math.max(0, weeklyClaim.claimedAt + WEEK_MS - Date.now());
+    }
+
+    function formatRemainingTime(ms) {
+      const days = Math.ceil(ms / (24 * 60 * 60 * 1000));
+      if (days >= 2) return `${days} days`;
+      const hours = Math.ceil(ms / (60 * 60 * 1000));
+      return hours > 1 ? `${hours} hours` : "less than 1 hour";
+    }
+
+    function isWeeklyClaimActive() {
+      return weeklyClaim && getRemainingTime() > 0;
+    }
+
+    function updateLockedUi() {
+      const remaining = formatRemainingTime(getRemainingTime());
+      tapHint.textContent = `Next cookie available in ${remaining}`;
+      anotherButton.textContent = `Next Cookie in ${remaining}`;
+    }
+
+    function filteredQuotes() {
+      if (activeCategory === "all") return quotes;
+      const matches = quotes.filter(q => q.category === activeCategory);
+      return matches.length ? matches : quotes;
+    }
+
+    function pickRandom() {
+      const pool = filteredQuotes();
+      const candidates = pool.filter(q => q.id !== currentQuoteId);
+      const source = candidates.length ? candidates : pool;
+      return source[Math.floor(Math.random() * source.length)];
+    }
+
+    function renderQuote(q) {
+      if (!q) return;
+      currentQuoteId = q.id;
+      const meta = META[q.category] || META["self-care"];
+      badge.textContent = meta.label;
+      badge.style.color = meta.color;
+      badge.style.background = meta.bg;
+      audience.textContent = q.audience || "St. Dominic Community";
+      message.textContent = q.message;
+      subnote.textContent = q.subnote || "Take a gentle moment for yourself today.";
+      stage.classList.add("cracked");
+      cookie.classList.remove("crack");
+      void cookie.offsetWidth;
+      cookie.classList.add("crack");
+      fortune.style.animation = "none";
+      void fortune.offsetWidth;
+      fortune.style.animation = "";
+      tapHint.textContent = "Cookie cracked! Tap again for a fresh reminder";
+    }
+
+    function crackNew() {
+      if (isWeeklyClaimActive()) {
+        showStatus(`Your next cookie is available in ${formatRemainingTime(getRemainingTime())}.`);
+        updateLockedUi();
+        return;
+      }
+
+      const next = pickRandom();
+      saveWeeklyClaim(next);
+      renderQuote(next);
+      updateLockedUi();
+      showStatus("Your weekly cookie is saved.");
+    }
+
+    document.querySelectorAll(".cat-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+        document.querySelectorAll(".cat-btn").forEach(btn => btn.classList.toggle("active", btn === button));
+        if (!isWeeklyClaimActive()) crackNew();
+        else {
+          showStatus(`Your next cookie is available in ${formatRemainingTime(getRemainingTime())}.`);
+          updateLockedUi();
+        }
+      });
+    });
+
+    document.getElementById("cookie-trigger").addEventListener("click", crackNew);
+    document.getElementById("another").addEventListener("click", crackNew);
+
+    document.querySelectorAll(".setup-cat-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".setup-cat-btn").forEach(item => {
+          const selected = item === button;
+          item.classList.toggle("active", selected);
+          item.setAttribute("aria-checked", selected ? "true" : "false");
+        });
+        document.getElementById("setup-category").value = button.dataset.category;
+      });
+    });
+
+    profileForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const nickname = document.getElementById("nickname").value.trim();
+      const yearLevel = document.getElementById("year-level").value;
+      const category = document.getElementById("setup-category").value;
+      if (!nickname || !yearLevel || !category) {
+        showStatus("Enter your nickname, year level, and cookie category.");
+        return;
+      }
+      profile = { nickname, yearLevel, category };
+      saveProfile();
+      activateProfile();
+      showStatus(`Welcome, ${nickname} — ${yearLevel}.`);
+      crackNew();
+    });
+
+    document.getElementById("copy").addEventListener("click", async () => {
+      const text = `"${message.textContent}" — ${badge.textContent} (St. Dominic Nursing Hub)`;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+      }
+      showStatus("Copied reminder to clipboard!");
+    });
+
+    const modal = document.getElementById("modal");
+    const quoteList = document.getElementById("quote-list");
+    const quoteCount = document.getElementById("quote-count");
+
+    function renderEditorList() {
+      quoteCount.textContent = quotes.length;
+      quoteList.innerHTML = "";
+      quotes.forEach(q => {
+        const row = document.createElement("div");
+        row.className = "quote-row";
+        const meta = META[q.category] || META["self-care"];
+        const content = document.createElement("div");
+        content.innerHTML = `<span class="badge" style="color:${meta.color};background:${meta.bg}">${meta.label}</span>
+          <p></p>`;
+        content.querySelector("p").textContent = q.message;
+        if (q.subnote) {
+          const sub = document.createElement("p");
+          sub.style.color = "var(--muted)";
+          sub.textContent = q.subnote;
+          content.appendChild(sub);
+        }
+        const remove = document.createElement("button");
+        remove.className = "remove-btn";
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.disabled = quotes.length <= 1;
+        remove.addEventListener("click", () => {
+          if (quotes.length <= 1) return;
+          quotes = quotes.filter(item => item.id !== q.id);
+          saveQuotes();
+          renderEditorList();
+          if (currentQuoteId === q.id) crackNew();
+        });
+        row.append(content, remove);
+        quoteList.appendChild(row);
+      });
+    }
+
+    function openEditor() {
+      renderEditorList();
+      modal.classList.add("open");
+      document.getElementById("message-input").focus();
+    }
+
+    function closeEditor() { modal.classList.remove("open"); }
+
+    document.getElementById("open-editor").addEventListener("click", openEditor);
+    document.getElementById("close-editor").addEventListener("click", closeEditor);
+    modal.addEventListener("click", event => { if (event.target === modal) closeEditor(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeEditor(); });
+
+    document.getElementById("quote-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const text = document.getElementById("message-input").value.trim();
+      if (!text) return;
+      const created = {
+        id: "custom-" + Date.now(),
+        category: document.getElementById("category").value,
+        audience: document.getElementById("audience-input").value.trim() || "Students & Enrollees",
+        message: text,
+        subnote: document.getElementById("subnote-input").value.trim() || "Added for St. Dominic nursing care and study support."
+      };
+      quotes.unshift(created);
+      saveQuotes();
+      document.getElementById("message-input").value = "";
+      document.getElementById("subnote-input").value = "";
+      renderEditorList();
+      if (isWeeklyClaimActive()) {
+        showStatus("Quote added. Your weekly cookie remains locked.");
+      } else {
+        saveWeeklyClaim(created);
+        renderQuote(created);
+        showStatus("New fortune cookie added!");
+      }
+    });
+
+    document.getElementById("reset").addEventListener("click", () => {
+      quotes = DEFAULT_QUOTES.map(q => ({...q}));
+      saveQuotes();
+      renderEditorList();
+      crackNew();
+      showStatus("Restored default St. Dominic reminders.");
+    });
+
+    quotes = loadQuotes();
+    profile = loadProfile();
+    weeklyClaim = getWeeklyClaim();
+
+    if (profile) {
+      activateProfile();
+      document.getElementById("nickname").value = profile.nickname;
+      document.getElementById("year-level").value = profile.yearLevel;
+    }
+
+    if (isWeeklyClaimActive()) {
+      const savedQuote = quotes.find(q => q.id === weeklyClaim.quoteId) || quotes[0];
+      renderQuote(savedQuote);
+      showStatus(`Your next cookie is available in ${formatRemainingTime(getRemainingTime())}.`);
+      updateLockedUi();
+    } else {
+      weeklyClaim = null;
+      if (profile) {
+        const filtered = quotes.filter(q => q.category === profile.category);
+        renderQuote((filtered.length ? filtered : quotes)[0]);
+        tapHint.textContent = "Tap the cookie to claim this week's reminder";
+        anotherButton.textContent = "Crack Another Cookie";
+      }
+    }
+  </script>
+</body>
+</html>
