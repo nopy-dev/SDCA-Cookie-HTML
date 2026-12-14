@@ -137,20 +137,6 @@
 
     .hidden { display: none !important; }
 
-    .edit-btn {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid rgb(27 107 104 / 20%);
-      border-radius: 12px;
-      padding: 9px 11px;
-      background: var(--cream);
-      color: var(--teal);
-      font-size: 12px;
-      font-weight: 600;
-    }
-
     .categories {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -330,73 +316,6 @@
       text-align: center;
     }
 
-    .modal {
-      position: fixed;
-      z-index: 20;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: rgb(28 43 42 / 42%);
-      backdrop-filter: blur(2px);
-    }
-
-    .modal.open { display: flex; }
-
-    .editor {
-      width: 100%;
-      max-width: 520px;
-      max-height: 88vh;
-      overflow: hidden;
-      border: 1px solid rgb(27 107 104 / 20%);
-      border-radius: 20px;
-      background: white;
-      box-shadow: 0 20px 60px rgb(28 43 42 / 25%);
-    }
-
-    .editor-header {
-      display: flex;
-      justify-content: space-between;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--cream-dark);
-      background: rgb(250 247 240 / 70%);
-    }
-
-    .editor-header h2 {
-      margin: 0 0 3px;
-      font-family: Fraunces, Georgia, serif;
-      font-size: 18px;
-    }
-
-    .editor-header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .close-btn {
-      align-self: flex-start;
-      border: 0;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 20px;
-    }
-
-    .form {
-      display: grid;
-      gap: 10px;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--cream-dark);
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
     label {
       display: block;
       margin-bottom: 5px;
@@ -414,88 +333,12 @@
       font-size: 13px;
     }
 
-    textarea { resize: vertical; min-height: 64px; }
-
-    .form-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .text-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      text-decoration: underline;
-    }
-
-    .add-btn {
-      border: 0;
-      border-radius: 11px;
-      padding: 10px 14px;
-      background: var(--teal);
-      color: white;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .quote-list {
-      max-height: 300px;
-      overflow-y: auto;
-      padding: 14px 20px 20px;
-      background: rgb(250 247 240 / 40%);
-    }
-
-    .list-heading {
-      margin: 0 0 8px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .quote-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-      padding: 12px;
-      border: 1px solid rgb(27 107 104 / 15%);
-      border-radius: 12px;
-      background: white;
-    }
-
-    .quote-row p {
-      margin: 5px 0 0;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-
-    .remove-btn {
-      flex-shrink: 0;
-      border: 0;
-      border-radius: 8px;
-      padding: 6px 8px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .remove-btn:disabled { opacity: .4; cursor: not-allowed; }
-
     @media (max-width: 480px) {
       body { align-items: flex-start; padding: 8px; }
       .shell { padding: 14px; border-radius: 20px; }
       h1 { font-size: 20px; }
-      .edit-btn span { display: none; }
       .categories { gap: 3px; }
       .cat-btn { font-size: 10px; }
-      .field-row { grid-template-columns: 1fr; }
-      .modal { align-items: flex-end; padding: 0; }
-      .editor { border-radius: 20px 20px 0 0; }
     }
   </style>
 </head>
@@ -507,9 +350,6 @@
         <h1>Care &amp; Reminder Cookie</h1>
         <p class="subtitle">For enrolled students &amp; future enrollees</p>
       </div>
-      <button id="open-editor" class="edit-btn" type="button" title="Customize reminders">
-        <span aria-hidden="true">+</span><span>Edit Quotes</span>
-      </button>
     </header>
 
     <form class="setup" id="profile-form">
@@ -595,54 +435,7 @@
     <p class="status" id="status" aria-live="polite"></p>
   </main>
 
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-    <div class="editor">
-      <div class="editor-header">
-        <div>
-          <h2 id="editor-title">Customize Care Reminders</h2>
-          <p>Your custom reminders are saved in this browser.</p>
-        </div>
-        <button class="close-btn" id="close-editor" type="button" aria-label="Close editor">&times;</button>
-      </div>
-
-      <form class="form" id="quote-form">
-        <div class="field-row">
-          <div>
-            <label for="category">Category</label>
-            <select id="category">
-              <option value="self-care">Self-Care Reminder</option>
-              <option value="study">Study &amp; RLE Encouragement</option>
-              <option value="patient-care">Patient-Care Reflection</option>
-            </select>
-          </div>
-          <div>
-            <label for="audience-input">Audience Tag</label>
-            <input id="audience-input" value="Students &amp; Enrollees" placeholder="e.g. RLE Duty">
-          </div>
-        </div>
-        <div>
-          <label for="message-input">Fortune Cookie Message</label>
-          <textarea id="message-input" required placeholder="Write a warm, supportive reminder..."></textarea>
-        </div>
-        <div>
-          <label for="subnote-input">Supporting Note (Optional)</label>
-          <input id="subnote-input" placeholder="e.g. Even two minutes of rest counts.">
-        </div>
-        <div class="form-actions">
-          <button class="text-btn" id="reset" type="button">Restore default quotes</button>
-          <button class="add-btn" type="submit">Add to Cookies</button>
-        </div>
-      </form>
-
-      <div class="quote-list">
-        <p class="list-heading">Active Messages (<span id="quote-count">0</span>)</p>
-        <div id="quote-list"></div>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const STORAGE_KEY = "st_dominic_fortune_cookies_v1";
     const WEEKLY_STORAGE_KEY = "st_dominic_weekly_cookie_v1";
     const PROFILE_STORAGE_KEY = "st_dominic_cookie_profile_v1";
     const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
@@ -667,7 +460,7 @@
       "patient-care": { label:"Patient-Care Reflection", color:"#92400e", bg:"#fef3c7" }
     };
 
-    let quotes = [];
+    const quotes = DEFAULT_QUOTES;
     let activeCategory = "all";
     let currentQuoteId = null;
     let weeklyClaim = null;
@@ -686,19 +479,6 @@
     const profileForm = document.getElementById("profile-form");
     const categories = document.getElementById("categories");
     const actions = document.getElementById("actions");
-
-    function loadQuotes() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (Array.isArray(saved) && saved.length) return saved;
-      } catch (_) {}
-      return DEFAULT_QUOTES.map(q => ({...q}));
-    }
-
-    function saveQuotes() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(quotes)); }
-      catch (_) { showStatus("Changes active for this session."); }
-    }
 
     function showStatus(text) {
       status.textContent = text;
@@ -877,91 +657,6 @@
       showStatus("Copied reminder to clipboard!");
     });
 
-    const modal = document.getElementById("modal");
-    const quoteList = document.getElementById("quote-list");
-    const quoteCount = document.getElementById("quote-count");
-
-    function renderEditorList() {
-      quoteCount.textContent = quotes.length;
-      quoteList.innerHTML = "";
-      quotes.forEach(q => {
-        const row = document.createElement("div");
-        row.className = "quote-row";
-        const meta = META[q.category] || META["self-care"];
-        const content = document.createElement("div");
-        content.innerHTML = `<span class="badge" style="color:${meta.color};background:${meta.bg}">${meta.label}</span>
-          <p></p>`;
-        content.querySelector("p").textContent = q.message;
-        if (q.subnote) {
-          const sub = document.createElement("p");
-          sub.style.color = "var(--muted)";
-          sub.textContent = q.subnote;
-          content.appendChild(sub);
-        }
-        const remove = document.createElement("button");
-        remove.className = "remove-btn";
-        remove.type = "button";
-        remove.textContent = "Remove";
-        remove.disabled = quotes.length <= 1;
-        remove.addEventListener("click", () => {
-          if (quotes.length <= 1) return;
-          quotes = quotes.filter(item => item.id !== q.id);
-          saveQuotes();
-          renderEditorList();
-          if (currentQuoteId === q.id) crackNew();
-        });
-        row.append(content, remove);
-        quoteList.appendChild(row);
-      });
-    }
-
-    function openEditor() {
-      renderEditorList();
-      modal.classList.add("open");
-      document.getElementById("message-input").focus();
-    }
-
-    function closeEditor() { modal.classList.remove("open"); }
-
-    document.getElementById("open-editor").addEventListener("click", openEditor);
-    document.getElementById("close-editor").addEventListener("click", closeEditor);
-    modal.addEventListener("click", event => { if (event.target === modal) closeEditor(); });
-    document.addEventListener("keydown", event => { if (event.key === "Escape") closeEditor(); });
-
-    document.getElementById("quote-form").addEventListener("submit", event => {
-      event.preventDefault();
-      const text = document.getElementById("message-input").value.trim();
-      if (!text) return;
-      const created = {
-        id: "custom-" + Date.now(),
-        category: document.getElementById("category").value,
-        audience: document.getElementById("audience-input").value.trim() || "Students & Enrollees",
-        message: text,
-        subnote: document.getElementById("subnote-input").value.trim() || "Added for St. Dominic nursing care and study support."
-      };
-      quotes.unshift(created);
-      saveQuotes();
-      document.getElementById("message-input").value = "";
-      document.getElementById("subnote-input").value = "";
-      renderEditorList();
-      if (isWeeklyClaimActive()) {
-        showStatus("Quote added. Your weekly cookie remains locked.");
-      } else {
-        saveWeeklyClaim(created);
-        renderQuote(created);
-        showStatus("New fortune cookie added!");
-      }
-    });
-
-    document.getElementById("reset").addEventListener("click", () => {
-      quotes = DEFAULT_QUOTES.map(q => ({...q}));
-      saveQuotes();
-      renderEditorList();
-      crackNew();
-      showStatus("Restored default St. Dominic reminders.");
-    });
-
-    quotes = loadQuotes();
     profile = loadProfile();
     weeklyClaim = getWeeklyClaim();
 
